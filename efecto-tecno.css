@@ -1,0 +1,17 @@
+/* Logos de Compañías Tecnológicas, quiero logos pequeños */
+.logos-tech {
+  --w: 120px;
+  --h: 120px;
+  --n: 5;
+  --d: 25s;
+  
+  background: rgba(255, 255, 255, 0.02);
+  border-top: 1px solid rgba(255,255,255,0.05);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  padding: 1.5rem 0; /* Solo arriba y abajo */
+}
+
+.logos-tech img {
+  filter: drop-shadow(0 0 10px rgba(255,255,255,0.1));
+  height: calc(var(--h)*0.8);
+}

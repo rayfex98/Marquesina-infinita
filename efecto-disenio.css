@@ -1,0 +1,26 @@
+/* Logos de Herramientas de Diseño */
+.logos-diseno {
+  --w: 120px;
+  --h: 120px;
+  --n: 4; 
+  --d: 20s; 
+  
+  background: rgba(0, 0, 0, 0.3);
+  padding: 1.5rem 0;
+  box-sizing: content-box;
+  box-shadow: inset 0 0 20px rgba(0,0,0,0.5);
+}
+
+.logos-diseno img {
+  /* Al invertir la dirección, los elementos corren de derecha a izquierda o viceversa */
+  animation-direction: reverse;
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.4));
+  transition: transform 0.3s ease;
+}
+
+.logos-diseno:hover img {
+  animation-play-state: paused;
+}
+.logos-diseno img:hover{
+    transform: scale(1.1);
+}

@@ -1,0 +1,26 @@
+/* Fotografías de Paisajes */
+.paisajes {
+  --w: 280px;
+  --h: 150px;
+  --n: 3.5; /* Número decimal crea un efecto de que el borde corta una imagen */
+  --d: 35s; 
+  
+  padding: 2rem 0;
+  box-sizing: content-box;
+}
+
+.paisajes img {
+  object-fit: contain; 
+  /* object-fit: cover; */  
+  border-radius: 8px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+  filter: grayscale(1); /* Inicialmente las imagenes son grises *** */
+  background-color: rgba(0, 0, 0, 0.6); /* Relleno por si el contain deja espacio */
+  transition: filter 0.3s ease;
+}
+
+.paisajes img:hover {
+  filter:  grayscale(0); /* *** Al hover damos color a dicha imagen */
+  cursor: pointer;
+  z-index: 10;  /* el z-index indica que la imagen se encuentra por sobre otros elementos */
+}

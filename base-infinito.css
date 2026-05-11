@@ -1,0 +1,44 @@
+:root { /* Pequeño ajuste de paleta principal */
+  --bg-color: #1e3a7c;
+  --text-color: #f8fafc;
+  --accent-color: #38bdf8;
+}
+*{ /* reset general */
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+
+
+/* Base de la Marquesina (Adaptada a width/height) */
+.tira-movimiento {
+  --w: 150px; /* ancho base */
+  --h: 150px; /* alto base */
+  --d: 15s; /* duración de animación */
+  --n: 5; /* número de imágenes visibles en simultaneo */
+  
+  display: flex; /* Ajusta todo en la misma linea */
+  overflow: hidden; /* Ocultar el desborde de contenedor, sino tendriamos desplazamiento lateral en el sitio */
+  height: var(--h);
+  position: relative;
+  
+  img {
+    position: absolute; /* Asegura que partan del mismo punto para el offset */
+    width: var(--w);
+    height: var(--h);
+    object-fit: contain; /* No buscamos reescalar la imagen */
+    /* contain: la imagen no se corta, usa todo el ancho o todo el alto */
+    /* cover: corta la imagen pero garantiza usar el 100% del espacio disponible */
+    
+    /* El offset define el camino horizontal de la animación */
+    offset: shape(from calc(var(--w)/-2) 50%, hline by calc(sibling-count() * max(100%/var(--n), var(--w))));
+    
+    /* Animación sincronizada usando sibling-index() y sibling-count() */
+    animation: marquesina var(--d) linear infinite calc(-1 * sibling-index() * var(--d) / sibling-count());
+  }
+}
+
+@keyframes marquesina { /* La animacion indica con "to" como termina, es igual a "100%" */
+  to { offset-distance: 100%; }
+}
